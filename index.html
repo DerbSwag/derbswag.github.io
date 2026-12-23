@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natthawat (Derb) — IT/System Infrastructure &amp; DevOps Portfolio</title>
+  <meta name="description" content="Portfolio of Natthawat (DerbSwag) — IT/System Infrastructure Engineer in Chonburi, Thailand. Hands-on with Proxmox, Kubernetes, FortiGate, Docker, Terraform, Ansible, Zabbix, DevSecOps, and AI/LLMOps labs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-prompt">derb@infra:~$</span>
+        <span class="cursor" aria-hidden="true"></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#experience" data-i18n="nav.experience">Experience</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="th">TH</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="status-pill">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="hero.status">Open to Junior Cloud / DevOps Engineer roles</span>
+        </div>
+
+        <h1 class="hero-title">
+          Natthawat <span class="accent">(Derb)</span>
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero.role">
+          IT / System Infrastructure Engineer · Chonburi, Thailand
+        </p>
+        <p class="hero-desc" data-i18n="hero.desc">
+          Hands-on IT engineer supporting manufacturing infrastructure and 100+ users across networking, monitoring, automation, and incident response — building public-safe Cloud, Kubernetes, DevSecOps, and AI/LLMOps labs.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Explore Projects</a>
+          <a href="https://github.com/DerbSwag" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub @DerbSwag ↗</a>
+          <a href="mailto:natthawat.derb@gmail.com" class="btn btn-ghost" data-i18n="hero.ctaEmail">Email Me</a>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value">45m → 5m</div>
+            <div class="metric-label" data-i18n="metrics.onboarding">Endpoint onboarding per device via scripted automation</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">3h → &lt;10m</div>
+            <div class="metric-label" data-i18n="metrics.etl">Weekly OT/HR ETL report via Python automation</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">100+</div>
+            <div class="metric-label" data-i18n="metrics.users">Manufacturing users &amp; plant systems supported daily</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">21</div>
+            <div class="metric-label" data-i18n="metrics.repos">Public repositories with green CI &amp; security scans</div>
+          </div>
+        </div>
+        <p class="metrics-note" data-i18n="metrics.note">
+          * Timing figures reflect approximate internal operational estimates; public repositories provide sanitized demo equivalents.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="projects.eyebrow">// PORTFOLIO REPOSITORIES</p>
+            <h2 class="section-title" data-i18n="projects.title">Selected Labs &amp; Engineering Projects</h2>
+          </div>
+          <p class="section-desc" data-i18n="projects.desc">
+            Every lab is sanitized, documented with runbooks or architecture notes, and verified with automated CI where applicable.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Project categories">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter.all">All (16)</button>
+          <button type="button" class="filter-btn" data-filter="infra" data-i18n="filter.infra">Infra &amp; K8s</button>
+          <button type="button" class="filter-btn" data-filter="devsecops" data-i18n="filter.devsecops">DevSecOps</button>
+          <button type="button" class="filter-btn" data-filter="ai" data-i18n="filter.ai">AI / LLMOps</button>
+          <button type="button" class="filter-btn" data-filter="itops" data-i18n="filter.itops">IT Ops &amp; Systems</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" data-i18n="filter.fullstack">Full-Stack</button>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <p class="eyebrow" data-i18n="exp.eyebrow">// PRODUCTION EXPERIENCE</p>
+        <h2 class="section-title" data-i18n="exp.title">Work History</h2>
+
+        <div class="timeline">
+          <article class="timeline-card">
+            <div class="timeline-meta">
+              <span class="badge-period">Jun 2025 – Present</span>
+              <span class="badge-loc" data-i18n="exp.loc">Chonburi, Thailand</span>
+            </div>
+            <h3 data-i18n="exp.job1.title">IT Support — Scope: IT/System Infrastructure Operations</h3>
+            <p class="company">PJ Chonburi Parawood Co., Ltd.</p>
+            <ul class="bullet-list" data-i18n-list="exp.job1.bullets"></ul>
+          </article>
+
+          <article class="timeline-card">
+            <div class="timeline-meta">
+              <span class="badge-period">Oct 2024 – May 2025</span>
+              <span class="badge-loc" data-i18n="exp.loc">Thailand</span>
+            </div>
+            <h3 data-i18n="exp.job2.title">IT Infrastructure Support Engineer</h3>
+            <p class="company">Yuan Lin (Thailand) Co., Ltd.</p>
+            <ul class="bullet-list" data-i18n-list="exp.job2.bullets"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <p class="eyebrow" data-i18n="skills.eyebrow">// TECHNICAL STACK</p>
+        <h2 class="section-title" data-i18n="skills.title">Skills &amp; Tooling</h2>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3 data-i18n="skills.prod.title">Production Operations</h3>
+            <div class="tag-cloud">
+              <span>FortiGate</span><span>MikroTik</span><span>VLAN / VPN / NAT</span>
+              <span>Windows Server</span><span>Linux</span><span>Zabbix v7</span>
+              <span>GLPI</span><span>QNAP NAS</span><span>SQL Server</span>
+              <span>Google Workspace</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 data-i18n="skills.devops.title">Cloud, Containers &amp; DevOps Labs</h3>
+            <div class="tag-cloud">
+              <span>Proxmox VE</span><span>k3s Kubernetes</span><span>Docker</span>
+              <span>Helm</span><span>ArgoCD GitOps</span><span>GitHub Actions</span>
+              <span>Terraform</span><span>Ansible</span><span>AWS (Lab)</span>
+              <span>cert-manager</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3 data-i18n="skills.obs.title">Observability, Security &amp; Automation</h3>
+            <div class="tag-cloud">
+              <span>Prometheus</span><span>Grafana</span><span>Loki</span>
+              <span>Alertmanager</span><span>Trivy</span><span>Gitleaks</span>
+              <span>kubeconform</span><span>Python</span><span>PowerShell</span>
+              <span>Bash</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="creds-grid">
+          <div class="cred-card">
+            <h3 data-i18n="edu.title">Education</h3>
+            <p class="cred-main" data-i18n="edu.degree">Diploma — Digital Business Technology</p>
+            <p class="cred-sub">Bangkok Technical Business Administration Vocational College · GPA 3.36</p>
+          </div>
+
+          <div class="cred-card">
+            <h3 data-i18n="cert.title">Courses &amp; Certificates</h3>
+            <ul class="bullet-list compact">
+              <li>GitHub for Developers — BorntoDev</li>
+              <li>Python Programming — FutureSkill</li>
+              <li>Google AI Essentials — Google</li>
+              <li>Google Prompting Essentials — Google</li>
+              <li>Google UX Design — Google</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-alt">
+      <div class="container contact-box">
+        <p class="eyebrow" data-i18n="contact.eyebrow">// GET IN TOUCH</p>
+        <h2 class="section-title" data-i18n="contact.title">Let’s Build Reliable Systems Together</h2>
+        <p class="contact-desc" data-i18n="contact.desc">
+          Available for Junior Cloud Engineer, DevOps Engineer, and System Infrastructure opportunities in Thailand or remote.
+        </p>
+        <div class="hero-actions centered">
+          <a href="mailto:natthawat.derb@gmail.com" class="btn btn-primary">natthawat.derb@gmail.com</a>
+          <a href="https://github.com/DerbSwag" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">github.com/DerbSwag ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Natthawat (DerbSwag) · Chonburi, Thailand</span>
+      <span class="mono">Hosted on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
