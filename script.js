@@ -2,8 +2,12 @@ const PROJECTS = [
   {
     name: "proxmox-k8s-infra",
     cat: "infra",
-    catLabel: "Infra & K8s",
-    featured: true,
+    caseStudy: {
+      title: {"en": "Proxmox k3s Infrastructure", "th": "โครงสร้างพื้นฐาน Proxmox และ k3s"},
+      problem: {"en": "How do you operate, monitor, and recover a small Kubernetes platform?", "th": "จะดูแล เฝ้าระวัง และกู้คืนแพลตฟอร์ม Kubernetes ขนาดเล็กอย่างไร"},
+      diagram: ["Proxmox VE", "k3s", "Argo CD"],
+      caption: {"en": "Documented platform components", "th": "องค์ประกอบของแพลตฟอร์มตามเอกสาร"},
+    },
     tags: ["Proxmox VE", "k3s", "ArgoCD", "Terraform", "Ansible", "Zabbix"],
     links: [
       { label: "Architecture", url: "https://github.com/DerbSwag/proxmox-k8s-infra/blob/main/docs/architecture.md" },
@@ -16,8 +20,12 @@ const PROJECTS = [
   {
     name: "Devops-fastapi-lab",
     cat: "infra",
-    catLabel: "Infra & K8s",
-    featured: true,
+    caseStudy: {
+      title: {"en": "FastAPI Delivery Lab", "th": "แล็บส่งมอบแอป FastAPI"},
+      problem: {"en": "How do you take a FastAPI change from a commit to an observable Kubernetes rollout?", "th": "จะนำการเปลี่ยนแปลง FastAPI จาก commit ไปสู่การ deploy บน Kubernetes ที่ตรวจสอบได้อย่างไร"},
+      diagram: ["GitHub Actions", "GHCR", "k3s / Helm"],
+      caption: {"en": "Build, publish and deploy", "th": "สร้างอิมเมจ เผยแพร่ และ deploy"},
+    },
     tags: ["FastAPI", "Docker", "Helm", "ArgoCD", "Trivy", "GitHub Actions"],
     links: [
       { label: "CI Workflow", url: "https://github.com/DerbSwag/Devops-fastapi-lab/blob/main/.github/workflows/ci.yml" },
@@ -30,8 +38,12 @@ const PROJECTS = [
   {
     name: "fullstack-docker-compose",
     cat: "fullstack",
-    catLabel: "Full-Stack",
-    featured: true,
+    caseStudy: {
+      title: {"en": "Full-Stack Compose Lab", "th": "แล็บ Full-Stack บน Compose"},
+      problem: {"en": "How do you verify CRUD, data persistence, and recovery locally when the database goes down?", "th": "จะตรวจสอบ CRUD การคงอยู่ของข้อมูล และการกู้คืนในเครื่องเมื่อฐานข้อมูลหยุดทำงานอย่างไร"},
+      diagram: ["React", "Express", "MySQL"],
+      caption: {"en": "Local Docker Compose services", "th": "บริการบน Docker Compose ในเครื่อง"},
+    },
     tags: ["Docker Compose", "React", "Express", "MySQL", "Playwright"],
     links: [
       { label: "CI Validation", url: "https://github.com/DerbSwag/fullstack-docker-compose/blob/main/docs/PR_CI_VALIDATION.md" },
@@ -42,8 +54,6 @@ const PROJECTS = [
   {
     name: "fusion-devsecops-takehome",
     cat: "devsecops",
-    catLabel: "DevSecOps",
-    featured: true,
     tags: ["DevSecOps", "Trivy", "GitHub Actions", "Python", "Hardening"],
     en: "DevSecOps take-home lab — CI/CD security hardening, Trivy vulnerability scanning, remediation progression (FAIL → PASS), and audit evidence.",
     th: "โปรเจกต์ DevSecOps — เสริมความปลอดภัย CI/CD, สแกน Trivy, แสดงหลักฐานการแก้ช่องโหว่จาก FAIL → PASS พร้อมรายงานตรวจสอบ",
@@ -51,8 +61,6 @@ const PROJECTS = [
   {
     name: "IT-Automation-Toolkit",
     cat: "itops",
-    catLabel: "IT Ops & Systems",
-    featured: true,
     tags: ["PowerShell", "GLPI", "Windows", "Inventory", "Gitleaks"],
     en: "Windows IT automation toolkit — PowerShell scripts, automated inventory collection, GLPI agent deployment, and helpdesk diagnostics.",
     th: "ชุดเครื่องมือ Automation สำหรับ Windows IT — สคริปต์ PowerShell เก็บ Inventory, ติดตั้ง GLPI Agent อัตโนมัติ และตรวจสอบปัญหา Helpdesk",
@@ -60,8 +68,6 @@ const PROJECTS = [
   {
     name: "ollama-coding-lab",
     cat: "ai",
-    catLabel: "AI / LLMOps",
-    featured: true,
     tags: ["Ollama", "Local LLM", "VS Code", "Cline", "DevSecOps"],
     en: "Local AI coding assistant lab with Ollama, VS Code, Cline, and static-analysis security gates with scheduled weekly scans.",
     th: "แล็บ Local AI Coding Assistant ด้วย Ollama, VS Code และ Cline พร้อมด่านตรวจ Static Analysis Security Gate รายสัปดาห์",
@@ -69,8 +75,6 @@ const PROJECTS = [
   {
     name: "aws-terraform-lab",
     cat: "infra",
-    catLabel: "Infra & K8s",
-    featured: false,
     tags: ["AWS", "Terraform", "ALB", "IAM", "CloudWatch"],
     en: "AWS Terraform lab with private EC2, ALB, SSM and CloudWatch; locally validated with mocked plans. Live AWS deployment pending.",
     th: "แล็บ AWS Terraform: EC2 ใน private subnet, ALB, SSM และ CloudWatch ผ่านการตรวจในเครื่องด้วย mocked plans; ยังไม่ได้ตรวจสอบการ deploy บน AWS จริง",
@@ -78,8 +82,6 @@ const PROJECTS = [
   {
     name: "ansible-playbooks",
     cat: "infra",
-    catLabel: "Infra & K8s",
-    featured: false,
     tags: ["Ansible", "Docker", "Zabbix", "Hardening", "yamllint"],
     en: "Ansible playbooks for hybrid lab automation — Docker, FastAPI, Zabbix Agent 2 role, server hardening, and CI syntax checks.",
     th: "Ansible playbooks สำหรับ Automation — ติดตั้ง Docker, FastAPI, Zabbix Agent 2, Server Hardening พร้อม CI ตรวจ syntax",
@@ -87,8 +89,6 @@ const PROJECTS = [
   {
     name: "k8s-workforce-ot-portal",
     cat: "infra",
-    catLabel: "Infra & K8s",
-    featured: false,
     tags: ["k3s", "Kubernetes", "Analytics", "Architecture"],
     en: "Reference architecture for a k3s Workforce Attendance & Executive OT Cost Analytics portal using public-safe sample data.",
     th: "สถาปัตยกรรมอ้างอิงระบบวิเคราะห์เวลาทำงานและต้นทุน OT ผู้บริหารบน k3s Kubernetes โดยใช้ข้อมูลตัวอย่างที่เปิดเผยได้อย่างปลอดภัย",
@@ -96,8 +96,6 @@ const PROJECTS = [
   {
     name: "cctv-storage-expansion-truenas-iscsi",
     cat: "itops",
-    catLabel: "IT Ops & Systems",
-    featured: false,
     tags: ["TrueNAS", "Hyper-V", "ZFS", "iSCSI", "FortiGate"],
     en: "Lab case study expanding CCTV/NVR storage using TrueNAS, Hyper-V, ZFS, iSCSI, and FortiGate inter-VLAN routing (1.62 TB lab result).",
     th: "กรณีศึกษาแล็บขยายพื้นที่เก็บ CCTV/NVR ด้วย TrueNAS, Hyper-V, ZFS, iSCSI และ FortiGate inter-VLAN routing (ผลทดสอบแล็บ 1.62 TB)",
@@ -105,8 +103,6 @@ const PROJECTS = [
   {
     name: "rustdesk-selfhosted-demo",
     cat: "devsecops",
-    catLabel: "DevSecOps",
-    featured: false,
     tags: ["RustDesk", "Docker Compose", "Firewall", "Security"],
     en: "Portfolio reference for a Self-Hosted Remote Support Gateway with digest-pinned Docker Compose and default-DROP hypervisor firewall.",
     th: "ต้นแบบระบบ Remote Support Gateway แบบ Self-Hosted (RustDesk OSS) ที่ pin digest และตั้ง default-DROP firewall",
@@ -114,8 +110,6 @@ const PROJECTS = [
   {
     name: "openbot-hybrid-ai-benchmark",
     cat: "devsecops",
-    catLabel: "DevSecOps",
-    featured: false,
     tags: ["Python", "Offline Evaluator", "Isolation", "Review Gate"],
     en: "Offline evaluator for synthetic local/cloud/hybrid benchmark records, with isolated container validation and exact-HEAD review gates. Live agent execution is outside the current validated scope.",
     th: "ตัวประเมินแบบ Offline สำหรับข้อมูล benchmark จำลอง (local/cloud/hybrid) พร้อม container isolation และ exact-HEAD review gate (ยังไม่รวมการรัน agent จริง)",
@@ -123,8 +117,6 @@ const PROJECTS = [
   {
     name: "llmops-platform-lab",
     cat: "ai",
-    catLabel: "AI / LLMOps",
-    featured: false,
     tags: ["FastAPI", "RAG", "pgvector", "Prometheus", "Grafana"],
     en: "Hands-on LLMOps learning lab — LLM gateway, rate limiting, PII filtering, RAG pipeline, and Prometheus/Grafana observability.",
     th: "แล็บ LLMOps — LLM Gateway, Rate Limiting, กรองข้อมูล PII, RAG Pipeline และ Observability ด้วย Prometheus/Grafana",
@@ -132,8 +124,6 @@ const PROJECTS = [
   {
     name: "devops-assistant-agent",
     cat: "ai",
-    catLabel: "AI / LLMOps",
-    featured: false,
     tags: ["RAG", "Gemini", "Agent Builder", "Historical"],
     en: "Historical RAG chatbot prototype built on Google Cloud Agent Builder & Gemini over Terraform, Ansible, and LLMOps docs (retired GCP env).",
     th: "ต้นแบบแชตบอต RAG สำหรับ DevOps บน Google Cloud Agent Builder และ Gemini (GCP environment ปิดแล้ว เก็บไว้เป็นงานศึกษา)",
@@ -141,8 +131,6 @@ const PROJECTS = [
   {
     name: "mssql-gfs-restore-drill",
     cat: "itops",
-    catLabel: "IT Ops & Systems",
-    featured: false,
     tags: ["SQL Server", "GFS Backup", "DR", "DBCC CHECKDB"],
     en: "Automated 3-2-1 SQL Server GFS backup rotation and weekly sandbox restore drill (DBCC CHECKDB) reference.",
     th: "ต้นแบบระบบสำรองข้อมูล SQL Server แบบ 3-2-1 GFS Rotation พร้อมซ้อมกู้คืนรายสัปดาห์อัตโนมัติ (DBCC CHECKDB)",
@@ -150,8 +138,6 @@ const PROJECTS = [
   {
     name: "webrtc-cctv-vms-gateway",
     cat: "itops",
-    catLabel: "IT Ops & Systems",
-    featured: false,
     tags: ["WebRTC", "go2rtc", "Nginx", "Python", "Debian LXC"],
     en: "Role-based WebRTC multi-camera VMS streaming gateway using go2rtc, Python auth service, and Nginx in a lightweight Debian LXC.",
     th: "ระบบ WebRTC VMS Streaming Gateway รองรับหลายกล้อง (go2rtc + Python Auth + Nginx) บน Debian LXC ขนาดเล็ก",
@@ -159,8 +145,6 @@ const PROJECTS = [
   {
     name: "linux-system-admin-training",
     cat: "itops",
-    catLabel: "IT Ops & Systems",
-    featured: false,
     tags: ["Linux", "Bash", "Nginx", "Docker", "ShellCheck"],
     en: "30-day Linux System Administrator training curriculum draft for IT interns; VM runtime and beginner walkthrough validation pending.",
     th: "ร่างหลักสูตรฝึก Linux System Admin 30 วันสำหรับ IT Intern; อยู่ระหว่างรอทดสอบจริงบน VM และตรวจเส้นทางผู้เรียนเริ่มต้น",
@@ -168,8 +152,6 @@ const PROJECTS = [
   {
     name: "factory_demo",
     cat: "fullstack",
-    catLabel: "Full-Stack",
-    featured: false,
     tags: ["Python", "Tkinter", "pytest", "Mock Data"],
     en: "Mock-data Python/Tkinter attendance & OT calculation demo with 12 unit tests. Illustrates related logic only — excludes the original internal ETL.",
     th: "เดโมระบบลงเวลาและคำนวณ OT ด้วย Python/Tkinter ใช้ข้อมูลจำลองพร้อม unit tests 12 เคส (แสดงตรรกะที่เกี่ยวข้อง ไม่ใช่โค้ด ETL ต้นฉบับ)",
@@ -178,24 +160,43 @@ const PROJECTS = [
 
 const I18N = {
   en: {
+    "nav.label": "Primary navigation",
+    "nav.menu": "Menu",
+    "nav.labs": "Labs",
+    "lang.label": "Language switcher",
+    "labs.title": "Full Lab Directory",
+    "labs.filters": "Filter labs by category",
+    "labs.less": "Show fewer",
+    "case.problem": "Problem",
+    "case.stack": "Stack",
+    "case.proof": "Evidence",
+    "email.copy": "Copy Email",
+    "email.copied": "Copied!",
+    "email.failure": "Copy unavailable. Email:",
+    "Architecture": "Architecture",
+    "DR Plan": "DR Plan",
+    "Runbooks": "Runbooks",
+    "CI Workflow": "CI Workflow",
+    "Tests": "Tests",
+    "Runbook": "Runbook",
+    "CI Validation": "CI Validation",
     "nav.skip": "Skip to content",
-    "nav.projects": "Projects",
+    "nav.projects": "Case Studies",
     "nav.experience": "Experience",
     "nav.skills": "Skills",
     "nav.contact": "Contact",
     "hero.status": "Open to Junior Cloud / DevOps Engineer roles",
     "hero.role": "IT / System Infrastructure Engineer · Chonburi, Thailand",
     "hero.desc": "Hands-on IT engineer supporting manufacturing infrastructure and 100+ users across networking, monitoring, automation, and incident response — building public-safe Cloud, Kubernetes, DevSecOps, and AI/LLMOps labs.",
-    "hero.ctaProjects": "Explore Projects",
-    "hero.ctaEmail": "Email Me",
+    "hero.ctaProjects": "View Case Studies",
+    "hero.ctaEmail": "Email",
     "metrics.onboarding": "Endpoint onboarding per device via scripted automation",
     "metrics.etl": "Weekly OT/HR ETL report via Python automation",
     "metrics.users": "Manufacturing users & plant systems supported daily",
     "metrics.repos": "Public repositories on GitHub (as of Dec 2026)",
     "metrics.note": "* Approximate internal estimates. Public demos illustrate related implementations; original company data, timing records, and the ETL implementation are not published.",
-    "metrics.link": "Impact & scope ↗",
-    "projects.eyebrow": "// PORTFOLIO REPOSITORIES",
-    "projects.title": "Selected Labs & Engineering Projects",
+    "metrics.link": "Impact & scope",
+    "projects.title": "Featured Case Studies",
     "projects.desc": "Projects include documentation and public-safe data, with automated CI checks where applicable.",
     "filter.all": "All",
     "filter.infra": "Infra & K8s",
@@ -203,8 +204,7 @@ const I18N = {
     "filter.ai": "AI / LLMOps",
     "filter.itops": "IT Ops & Systems",
     "filter.fullstack": "Full-Stack",
-    "featured": "Featured",
-    "status.showing": (n, total) => `Showing ${n} of ${total} highlighted repositories`,
+    "status.showing": (n, total) => `Showing ${n} of ${total} labs`,
     "exp.eyebrow": "// PRODUCTION EXPERIENCE",
     "exp.title": "Work History",
     "exp.job1.loc": "Chonburi, Thailand",
@@ -236,33 +236,51 @@ const I18N = {
     "contact.desc": "Available for Junior Cloud Engineer, DevOps Engineer, or System Infrastructure Engineer roles in Thailand or remote.",
   },
   th: {
+    "nav.label": "เมนูหลัก",
+    "nav.menu": "เมนู",
+    "nav.labs": "แล็บ",
+    "lang.label": "เลือกภาษา",
+    "labs.title": "แล็บทั้งหมด",
+    "labs.filters": "กรองแล็บตามหมวดหมู่",
+    "labs.less": "แสดงน้อยลง",
+    "case.problem": "โจทย์",
+    "case.stack": "เทคโนโลยี",
+    "case.proof": "หลักฐาน",
+    "email.copy": "คัดลอกอีเมล",
+    "email.copied": "คัดลอกแล้ว",
+    "email.failure": "คัดลอกไม่ได้ อีเมล:",
+    "Architecture": "สถาปัตยกรรม",
+    "DR Plan": "แผนกู้คืนระบบ",
+    "Runbooks": "คู่มือปฏิบัติงาน",
+    "CI Workflow": "เวิร์กโฟลว์ CI",
+    "Tests": "การทดสอบ",
+    "Runbook": "คู่มือปฏิบัติงาน",
+    "CI Validation": "ผลตรวจสอบ CI",
     "nav.skip": "ข้ามไปยังเนื้อหาหลัก",
-    "nav.projects": "โปรเจกต์",
+    "nav.projects": "กรณีศึกษา",
     "nav.experience": "ประสบการณ์",
     "nav.skills": "ทักษะ",
     "nav.contact": "ติดต่อ",
     "hero.status": "เปิดรับโอกาสตำแหน่ง Junior Cloud / DevOps Engineer",
     "hero.role": "IT / System Infrastructure Engineer · ชลบุรี, ประเทศไทย",
     "hero.desc": "วิศวกรไอทีที่ดูแลโครงสร้างพื้นฐานโรงงานและผู้ใช้งานกว่า 100 คน ครอบคลุม Network, Monitoring, Automation และ Incident Response — พร้อมสร้างแล็บ Cloud, Kubernetes, DevSecOps และ AI/LLMOps แบบเปิดเผยได้อย่างปลอดภัย",
-    "hero.ctaProjects": "ดูโปรเจกต์ทั้งหมด",
-    "hero.ctaEmail": "ส่งอีเมลติดต่อ",
+    "hero.ctaProjects": "ดูกรณีศึกษา",
+    "hero.ctaEmail": "อีเมล",
     "metrics.onboarding": "ลดเวลาเตรียมเครื่องพนักงานใหม่ต่อเครื่องด้วยสคริปต์อัตโนมัติ",
     "metrics.etl": "ลดเวลารายงาน OT/HR รายสัปดาห์ด้วย Python ETL",
     "metrics.users": "จำนวนผู้ใช้งานและระบบโรงงานที่ดูแลจริงทุกวัน",
     "metrics.repos": "Public repositories บน GitHub (ณ ธ.ค. 2026)",
     "metrics.note": "* ตัวเลขเวลาเป็นการประมาณการจากงานภายใน เดโมสาธารณะแสดงแนวทางที่เกี่ยวข้องเท่านั้น และไม่ได้เผยแพร่ข้อมูลบริษัท บันทึกเวลาจริง หรือโค้ด ETL ต้นฉบับ",
-    "metrics.link": "ขอบเขตและหลักฐาน ↗",
-    "projects.eyebrow": "// PORTFOLIO REPOSITORIES",
-    "projects.title": "แล็บและโปรเจกต์เด่น",
+    "metrics.link": "ขอบเขตและหลักฐาน",
+    "projects.title": "กรณีศึกษาเด่น",
     "projects.desc": "โปรเจกต์มีเอกสารประกอบและใช้ข้อมูลที่เปิดเผยได้อย่างปลอดภัย โดยมีการตรวจสอบด้วย CI อัตโนมัติในโปรเจกต์ที่เกี่ยวข้อง",
     "filter.all": "ทั้งหมด",
-    "filter.infra": "Infra & K8s",
+    "filter.infra": "โครงสร้างพื้นฐานและ K8s",
     "filter.devsecops": "DevSecOps",
     "filter.ai": "AI / LLMOps",
-    "filter.itops": "IT Ops & Systems",
+    "filter.itops": "ดูแลระบบไอที",
     "filter.fullstack": "Full-Stack",
-    "featured": "แนะนำ",
-    "status.showing": (n, total) => `แสดง ${n} จาก ${total} โปรเจกต์เด่น`,
+    "status.showing": (n, total) => `แสดง ${n} จาก ${total} แล็บ`,
     "exp.eyebrow": "// PRODUCTION EXPERIENCE",
     "exp.title": "ประสบการณ์ทำงาน",
     "exp.job1.loc": "ชลบุรี, ประเทศไทย",
@@ -313,86 +331,98 @@ function writeStoredLang(lang) {
 
 let currentLang = readStoredLang();
 let currentFilter = "all";
+let directoryExpanded = false;
+let copyResult = "";
+const featuredCases = PROJECTS.filter(project => project.caseStudy);
+const directory = PROJECTS.filter(project => !project.caseStudy);
+const mobile = matchMedia("(max-width: 640px)");
+const grid = document.getElementById("projects-grid");
+const moreButton = document.getElementById("show-labs");
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function externalLink(url, label) {
+  const link = element("a", "", label);
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function architectureFigure(study) {
+  const figure = element("figure", "architecture");
+  const namespace = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(namespace, "svg");
+  svg.setAttribute("viewBox", "0 0 330 68");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", study.caption[currentLang] + ": " + study.diagram.join(", "));
+  const connectors = document.createElementNS(namespace, "path");
+  connectors.setAttribute("d", "M100 34h15m100 0h15");
+  connectors.setAttribute("class", "architecture-connectors");
+  svg.append(connectors);
+  study.diagram.forEach((label, index) => {
+    const x = index * 115;
+    const rect = document.createElementNS(namespace, "rect");
+    Object.entries({ x, y: 12, width: 100, height: 44, rx: 8 })
+      .forEach(([key, value]) => rect.setAttribute(key, value));
+    const text = document.createElementNS(namespace, "text");
+    text.setAttribute("x", x + 50);
+    text.setAttribute("y", "35");
+    text.textContent = label;
+    svg.append(rect, text);
+  });
+  figure.append(svg, element("figcaption", "", study.caption[currentLang]));
+  return figure;
+}
 
 function createProjectCard(project) {
-  const article = document.createElement("article");
-  article.className = project.featured ? "project-card featured" : "project-card";
+  const study = project.caseStudy;
+  const dict = I18N[currentLang];
+  const article = element("article", study ? "project-card case-card" : "project-card lab-card");
+  const category = element("span", "project-cat", dict["filter." + project.cat]);
+  const title = element("h3", "project-title");
+  title.append(externalLink("https://github.com/DerbSwag/" + project.name, study ? study.title[currentLang] : project.name));
+  article.append(category, title);
 
-  const top = document.createElement("div");
-  top.className = "project-top";
-
-  const cat = document.createElement("span");
-  cat.className = "project-cat";
-  cat.textContent = project.catLabel;
-  top.appendChild(cat);
-
-  if (project.featured) {
-    const badge = document.createElement("span");
-    badge.className = "pinned-tag";
-    badge.textContent = I18N[currentLang].featured;
-    top.appendChild(badge);
-  }
-  article.appendChild(top);
-
-  const h3 = document.createElement("h3");
-  h3.className = "project-title";
-  const titleLink = document.createElement("a");
-  titleLink.href = `https://github.com/DerbSwag/${project.name}`;
-  titleLink.target = "_blank";
-  titleLink.rel = "noopener noreferrer";
-  titleLink.textContent = `${project.name} ↗`;
-  h3.appendChild(titleLink);
-  article.appendChild(h3);
-
-  const desc = document.createElement("p");
-  desc.className = "project-desc";
-  desc.textContent = project[currentLang];
-  article.appendChild(desc);
-
-  if (Array.isArray(project.links) && project.links.length > 0) {
-    const linksWrap = document.createElement("div");
-    linksWrap.className = "evidence-links";
-    project.links.forEach((item) => {
-      const a = document.createElement("a");
-      a.href = item.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = `${item.label} ↗`;
-      linksWrap.appendChild(a);
-    });
-    article.appendChild(linksWrap);
+  if (study) {
+    article.append(
+      architectureFigure(study),
+      element("h4", "case-label", dict["case.problem"]),
+      element("p", "case-problem", study.problem[currentLang]),
+      element("h4", "case-label", dict["case.stack"])
+    );
   }
 
-  const tagCloud = document.createElement("div");
-  tagCloud.className = "tag-cloud";
-  project.tags.forEach((tagText) => {
-    const span = document.createElement("span");
-    span.textContent = tagText;
-    tagCloud.appendChild(span);
-  });
-  article.appendChild(tagCloud);
+  article.append(element("p", "project-desc", project[currentLang]));
+  const tags = element("ul", "tag-cloud");
+  project.tags.forEach(tag => tags.append(element("li", "", tag)));
+  article.append(tags);
 
+  if (study) {
+    article.append(element("h4", "case-label", dict["case.proof"]));
+    const links = element("div", "evidence-links");
+    project.links.forEach(link => links.append(externalLink(link.url, dict[link.label])));
+    article.append(links);
+  }
   return article;
 }
 
 function renderProjects() {
-  const grid = document.getElementById("projects-grid");
-  const status = document.getElementById("projects-status");
-  const filtered = currentFilter === "all"
-    ? PROJECTS
-    : PROJECTS.filter((p) => p.cat === currentFilter);
-
-  grid.replaceChildren(...filtered.map(createProjectCard));
-  if (status) {
-    status.textContent = I18N[currentLang]["status.showing"](filtered.length, PROJECTS.length);
-  }
-}
-
-function updateAllButtonLabel() {
-  const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
-  if (allBtn) {
-    allBtn.textContent = `${I18N[currentLang]["filter.all"]} (${PROJECTS.length})`;
-  }
+  const dict = I18N[currentLang];
+  const matches = currentFilter === "all" ? directory : directory.filter(project => project.cat === currentFilter);
+  const canCollapse = mobile.matches && matches.length > 4;
+  const shown = canCollapse && !directoryExpanded ? matches.slice(0, 4) : matches;
+  grid.replaceChildren(...shown.map(createProjectCard));
+  document.getElementById("projects-status").textContent = dict["status.showing"](shown.length, matches.length);
+  moreButton.hidden = !canCollapse;
+  moreButton.setAttribute("aria-expanded", String(canCollapse && directoryExpanded));
+  moreButton.textContent = directoryExpanded ? dict["labs.less"] :
+    (currentLang === "th" ? `แสดงอีก ${matches.length - shown.length} แล็บ` : `Show more (${matches.length - shown.length})`);
 }
 
 function applyLanguage(lang) {
@@ -420,11 +450,15 @@ function applyLanguage(lang) {
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     const isActive = btn.dataset.lang === currentLang;
-    btn.classList.toggle("active", isActive);
     btn.setAttribute("aria-pressed", String(isActive));
   });
 
-  updateAllButtonLabel();
+  document.querySelectorAll("[data-i18n-label]").forEach(node => {
+    node.setAttribute("aria-label", dict[node.dataset.i18nLabel]);
+  });
+  document.querySelector('[data-filter="all"]').textContent = `${dict["filter.all"]} (${directory.length})`;
+  document.getElementById("case-studies").replaceChildren(...featuredCases.map(createProjectCard));
+  showCopyFeedback();
   renderProjects();
 }
 
@@ -435,13 +469,118 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
 document.querySelectorAll(".filter-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     currentFilter = btn.dataset.filter;
+    directoryExpanded = false;
     document.querySelectorAll(".filter-btn").forEach((b) => {
       const isActive = b === btn;
-      b.classList.toggle("active", isActive);
       b.setAttribute("aria-pressed", String(isActive));
     });
     renderProjects();
   });
 });
 
+document.querySelector(".filter-bar").hidden = false;
+moreButton.addEventListener("click", () => {
+  directoryExpanded = !directoryExpanded;
+  renderProjects();
+  if (directoryExpanded) grid.children[4]?.querySelector("a").focus();
+});
+
+const menuButton = document.querySelector(".menu-toggle");
+const nav = document.getElementById("primary-nav");
+const navLinks = [...nav.querySelectorAll("a")];
+
+function setMenu(open) {
+  nav.hidden = mobile.matches && !open;
+  menuButton.setAttribute("aria-expanded", String(mobile.matches && open));
+}
+
+function syncLayout() {
+  const navHadFocus = nav.contains(document.activeElement);
+  const menuHadFocus = document.activeElement === menuButton;
+  const moreHadFocus = document.activeElement === moreButton;
+  const labFocus = grid.contains(document.activeElement) ? document.activeElement.href : null;
+  menuButton.hidden = !mobile.matches;
+  setMenu(false);
+  if (navHadFocus && nav.hidden) menuButton.focus();
+  if (menuHadFocus && menuButton.hidden) navLinks[0].focus();
+  renderProjects();
+  if (labFocus) {
+    const equivalent = [...grid.querySelectorAll("a")].find(link => link.href === labFocus);
+    (equivalent || document.querySelector('.filter-btn[aria-pressed="true"]')).focus();
+  } else if (moreHadFocus && moreButton.hidden) {
+    document.querySelector('.filter-btn[aria-pressed="true"]').focus();
+  }
+}
+
+menuButton.addEventListener("click", () => setMenu(nav.hidden));
+document.querySelector(".site-header").addEventListener("keydown", event => {
+  if (event.key === "Escape" && mobile.matches && !nav.hidden) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
+
+const destinations = navLinks.map(link => document.querySelector(link.hash));
+navLinks.forEach((link, index) => link.addEventListener("click", event => {
+  if (!mobile.matches || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  setMenu(false);
+  destinations[index].focus({ preventScroll: true });
+}));
+
+destinations.forEach(section => { section.tabIndex = -1; });
+
+if ("IntersectionObserver" in window) {
+  let observer;
+  const footer = document.querySelector(".site-footer");
+
+  function updateCurrentSection() {
+    const marker = Math.floor(window.innerHeight * 0.4);
+    const atEnd = footer.getBoundingClientRect().bottom <= window.innerHeight + 1;
+    const current = atEnd ? destinations.length - 1 : destinations.findIndex(section => {
+      const bounds = section.getBoundingClientRect();
+      return bounds.top <= marker && bounds.bottom > marker;
+    });
+    navLinks.forEach((link, index) => {
+      if (index === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function observeNavigation() {
+    observer?.disconnect();
+    const marker = Math.floor(window.innerHeight * 0.4);
+    const rest = window.innerHeight - marker - 1;
+    observer = new IntersectionObserver(updateCurrentSection, {
+      rootMargin: `-${marker}px 0px -${rest}px 0px`,
+    });
+    destinations.forEach(section => observer.observe(section));
+  }
+
+  const footerObserver = new IntersectionObserver(updateCurrentSection, { threshold: 1 });
+  footerObserver.observe(footer);
+  observeNavigation();
+  window.addEventListener("resize", observeNavigation);
+}
+
+const email = document.getElementById("hero-email").getAttribute("href").slice("mailto:".length);
+const copyButton = document.getElementById("copy-email");
+function showCopyFeedback() {
+  const dict = I18N[currentLang];
+  document.getElementById("copy-status").textContent = copyResult === "copied" ? dict["email.copied"] :
+    copyResult === "failure" ? `${dict["email.failure"]} ${email}` : "";
+}
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(email);
+    copyResult = "copied";
+  } catch {
+    copyResult = "failure";
+  }
+  showCopyFeedback();
+});
+
+mobile.addEventListener("change", syncLayout);
+menuButton.hidden = !mobile.matches;
+setMenu(false);
 applyLanguage(currentLang);

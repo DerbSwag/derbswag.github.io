@@ -13,7 +13,14 @@
   <meta property="og:url" content="https://derbswag.github.io/" />
   <meta property="og:title" content="Natthawat (Derb) — IT/System Infrastructure &amp; DevOps Portfolio" />
   <meta property="og:description" content="IT/System Infrastructure Engineer supporting 100+ users in manufacturing — sharing sanitized Cloud, Kubernetes, DevSecOps, and AI/LLMOps labs." />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://derbswag.github.io/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Natthawat (Derb), IT and System Infrastructure Engineer. Cloud, DevOps and infrastructure portfolio." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://derbswag.github.io/og-image.png" />
+  <meta name="twitter:image:alt" content="Natthawat (Derb), IT and System Infrastructure Engineer. Cloud, DevOps and infrastructure portfolio." />
   <meta name="twitter:title" content="Natthawat (Derb) — IT/System Infrastructure &amp; DevOps Portfolio" />
   <meta name="twitter:description" content="IT/System Infrastructure Engineer in Chonburi, Thailand. Proxmox, k3s, FortiGate, Docker, Terraform, Ansible, Zabbix, and DevSecOps." />
 
@@ -32,20 +39,26 @@
         <span class="brand-prompt">derb@infra:~$</span>
         <span class="cursor" aria-hidden="true"></span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <div class="lang-switch" role="group" aria-label="Language switcher" data-i18n-label="lang.label">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" aria-label="Switch to English">EN</button>
+        <button type="button" class="lang-btn" data-lang="th" aria-pressed="false" aria-label="เปลี่ยนเป็นภาษาไทย">TH</button>
+      </div>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" data-i18n-label="nav.menu" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <nav id="primary-nav" class="nav-links" aria-label="Primary navigation" data-i18n-label="nav.label">
+        <a href="#projects" data-i18n="nav.projects">Case Studies</a>
+        <a href="#lab-directory" data-i18n="nav.labs">Labs</a>
         <a href="#experience" data-i18n="nav.experience">Experience</a>
         <a href="#skills" data-i18n="nav.skills">Skills</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" aria-label="Switch to English">EN</button>
-        <button type="button" class="lang-btn" data-lang="th" aria-pressed="false" aria-label="เปลี่ยนเป็นภาษาไทย">TH</button>
-      </div>
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
     <!-- Hero -->
     <section id="top" class="hero">
       <div class="container">
@@ -65,10 +78,14 @@
         </p>
 
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">Explore Projects</a>
-          <a href="https://github.com/DerbSwag" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub @DerbSwag ↗</a>
-          <a href="https://www.linkedin.com/in/natthawatruangkam/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
-          <a href="mailto:natthawat.derb@gmail.com" class="btn btn-ghost" data-i18n="hero.ctaEmail">Email Me</a>
+          <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">View Case Studies</a>
+          <a href="https://github.com/DerbSwag" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+        </div>
+        <div class="hero-contact">
+          <a href="https://www.linkedin.com/in/natthawatruangkam/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a id="hero-email" href="mailto:natthawat.derb@gmail.com" data-i18n="hero.ctaEmail">Email</a>
+          <button type="button" id="copy-email" class="text-button" data-i18n="email.copy" hidden>Copy Email</button>
+          <span id="copy-status" role="status"></span>
         </div>
 
         <div class="metrics-grid">
@@ -91,7 +108,7 @@
         </div>
         <p class="metrics-note">
           <span data-i18n="metrics.note">* Approximate internal estimates. Public demos illustrate related implementations; original company data, timing records, and the ETL implementation are not published.</span>
-          <a href="https://github.com/DerbSwag/DerbSwag#operational-impact" target="_blank" rel="noopener noreferrer" data-i18n="metrics.link">Impact &amp; scope ↗</a>
+          <a href="https://github.com/DerbSwag/DerbSwag#operational-impact" target="_blank" rel="noopener noreferrer" data-i18n="metrics.link">Impact &amp; scope</a>
         </p>
       </div>
     </section>
@@ -101,16 +118,30 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow" data-i18n="projects.eyebrow">// PORTFOLIO REPOSITORIES</p>
-            <h2 class="section-title" data-i18n="projects.title">Selected Labs &amp; Engineering Projects</h2>
+            <h2 class="section-title" data-i18n="projects.title">Featured Case Studies</h2>
           </div>
           <p class="section-desc" data-i18n="projects.desc">
             Projects include documentation and public-safe data, with automated CI checks where applicable.
           </p>
         </div>
 
-        <div class="filter-bar" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <div id="case-studies" class="case-grid">
+          <noscript>
+            <ul>
+              <li><a href="https://github.com/DerbSwag/proxmox-k8s-infra">Proxmox k3s Infrastructure</a></li>
+              <li><a href="https://github.com/DerbSwag/Devops-fastapi-lab">FastAPI Delivery Lab</a></li>
+              <li><a href="https://github.com/DerbSwag/fullstack-docker-compose">Full-Stack Compose Lab</a></li>
+            </ul>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab-directory" class="section section-alt" aria-labelledby="directory-title">
+      <div class="container">
+        <h2 id="directory-title" class="section-title" data-i18n="labs.title">Full Lab Directory</h2>
+        <div class="filter-bar" role="group" aria-label="Filter projects by category" data-i18n-label="labs.filters" hidden>
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
           <button type="button" class="filter-btn" data-filter="infra" aria-pressed="false" data-i18n="filter.infra">Infra &amp; K8s</button>
           <button type="button" class="filter-btn" data-filter="devsecops" aria-pressed="false" data-i18n="filter.devsecops">DevSecOps</button>
           <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false" data-i18n="filter.ai">AI / LLMOps</button>
@@ -119,11 +150,11 @@
         </div>
         <p id="projects-status" class="projects-status" role="status" aria-live="polite"></p>
 
-        <div id="projects-grid" class="projects-grid">
-          <noscript>
-            <p class="metrics-note">Enable JavaScript to filter all projects interactively, or browse directly on <a href="https://github.com/DerbSwag?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/DerbSwag</a>.</p>
-          </noscript>
-        </div>
+        <div id="projects-grid" class="projects-grid"></div>
+        <button type="button" id="show-labs" class="btn btn-secondary" aria-controls="projects-grid" aria-expanded="false" hidden>Show more</button>
+        <noscript>
+          <p><a href="https://github.com/DerbSwag?tab=repositories">Browse the full lab directory on GitHub</a></p>
+        </noscript>
       </div>
     </section>
 
@@ -236,8 +267,8 @@
         </p>
         <div class="hero-actions centered">
           <a href="mailto:natthawat.derb@gmail.com" class="btn btn-primary">natthawat.derb@gmail.com</a>
-          <a href="https://www.linkedin.com/in/natthawatruangkam/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
-          <a href="https://github.com/DerbSwag" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">github.com/DerbSwag ↗</a>
+          <a href="https://www.linkedin.com/in/natthawatruangkam/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+          <a href="https://github.com/DerbSwag" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">github.com/DerbSwag</a>
         </div>
       </div>
     </section>
