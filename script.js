@@ -5,8 +5,13 @@ const PROJECTS = [
     catLabel: "Infra & K8s",
     featured: true,
     tags: ["Proxmox VE", "k3s", "ArgoCD", "Terraform", "Ansible", "Zabbix"],
-    en: "Company lab infrastructure — Proxmox VE, k3s Kubernetes, ArgoCD GitOps, Terraform, Ansible, Prometheus/Grafana/Zabbix monitoring, 21 incident reports, and DR plan.",
-    th: "โครงสร้างพื้นฐาน Company Lab — Proxmox VE, k3s Kubernetes, ArgoCD GitOps, Terraform, Ansible, Monitoring (Prometheus/Grafana/Zabbix), Incident Reports 21 ฉบับ และแผน DR",
+    links: [
+      { label: "Architecture", url: "https://github.com/DerbSwag/proxmox-k8s-infra/blob/main/docs/architecture.md" },
+      { label: "DR Plan", url: "https://github.com/DerbSwag/proxmox-k8s-infra/blob/main/docs/disaster-recovery.md" },
+      { label: "Runbooks", url: "https://github.com/DerbSwag/proxmox-k8s-infra/tree/main/docs/runbooks" },
+    ],
+    en: "Sanitized infrastructure lab reference — Proxmox VE, k3s Kubernetes, ArgoCD GitOps, Terraform, Ansible, Prometheus/Grafana/Zabbix monitoring, 21 incident reports, and DR plan.",
+    th: "เอกสารอ้างอิงแล็บโครงสร้างพื้นฐานที่ปรับให้เปิดเผยได้อย่างปลอดภัย — Proxmox VE, k3s Kubernetes, ArgoCD GitOps, Terraform, Ansible, Monitoring (Prometheus/Grafana/Zabbix), Incident Reports 21 ฉบับ และแผน DR",
   },
   {
     name: "Devops-fastapi-lab",
@@ -14,17 +19,25 @@ const PROJECTS = [
     catLabel: "Infra & K8s",
     featured: true,
     tags: ["FastAPI", "Docker", "Helm", "ArgoCD", "Trivy", "GitHub Actions"],
-    en: "End-to-end FastAPI DevOps lab — hardened Dockerfile, GHCR CI/CD, Trivy vulnerability scanning, Kubernetes/Helm manifests, and Prometheus/Grafana/Loki observability.",
-    th: "แล็บ DevOps ครบวงจรด้วย FastAPI — Hardened Dockerfile, CI/CD ขึ้น GHCR, สแกนช่องโหว่ Trivy, Helm/K8s และระบบ Monitoring ด้วย Prometheus/Grafana/Loki",
+    links: [
+      { label: "CI Workflow", url: "https://github.com/DerbSwag/Devops-fastapi-lab/blob/main/.github/workflows/ci.yml" },
+      { label: "Tests", url: "https://github.com/DerbSwag/Devops-fastapi-lab/tree/main/tests" },
+      { label: "Runbook", url: "https://github.com/DerbSwag/Devops-fastapi-lab/blob/main/RUNBOOK.md" },
+    ],
+    en: "End-to-end FastAPI DevOps lab — hardened non-root Dockerfile, GHCR CI/CD, Trivy vulnerability scanning, Kubernetes/Helm manifests, and Prometheus/Grafana/Loki observability.",
+    th: "แล็บ DevOps ด้วย FastAPI — Hardened non-root Dockerfile, CI/CD ขึ้น GHCR, สแกนช่องโหว่ Trivy, Helm/K8s และระบบ Monitoring ด้วย Prometheus/Grafana/Loki",
   },
   {
     name: "fullstack-docker-compose",
     cat: "fullstack",
     catLabel: "Full-Stack",
     featured: true,
-    tags: ["Docker Compose", "React", "Express", "MySQL", "CI/CD"],
-    en: "Full-stack CRUD application with React, Express, MySQL, Docker Compose, persistent storage, health checks, and CI validation.",
-    th: "เว็บแอป Full-Stack CRUD (React + Express + MySQL) รันด้วย Docker Compose พร้อม persistent storage, health checks และ CI ทดสอบอัตโนมัติ",
+    tags: ["Docker Compose", "React", "Express", "MySQL", "Playwright"],
+    links: [
+      { label: "CI Validation", url: "https://github.com/DerbSwag/fullstack-docker-compose/blob/main/docs/PR_CI_VALIDATION.md" },
+    ],
+    en: "Local Docker Compose lab with React, Express, and real MySQL CRUD, persistent storage, health checks, and Playwright E2E outage/recovery checks. Not an active cloud deployment.",
+    th: "แล็บ Docker Compose ในเครื่อง (React + Express + MySQL) พร้อม persistent storage, health checks และ Playwright E2E ทดสอบสถานการณ์ DB ล่มและกู้คืน",
   },
   {
     name: "fusion-devsecops-takehome",
@@ -50,7 +63,7 @@ const PROJECTS = [
     catLabel: "AI / LLMOps",
     featured: true,
     tags: ["Ollama", "Local LLM", "VS Code", "Cline", "DevSecOps"],
-    en: "Local AI coding assistant lab with Ollama, VS Code, Cline, and static-analysis security gates (scheduled weekly scans).",
+    en: "Local AI coding assistant lab with Ollama, VS Code, Cline, and static-analysis security gates with scheduled weekly scans.",
     th: "แล็บ Local AI Coding Assistant ด้วย Ollama, VS Code และ Cline พร้อมด่านตรวจ Static Analysis Security Gate รายสัปดาห์",
   },
   {
@@ -59,8 +72,8 @@ const PROJECTS = [
     catLabel: "Infra & K8s",
     featured: false,
     tags: ["AWS", "Terraform", "ALB", "IAM", "CloudWatch"],
-    en: "AWS Infrastructure-as-Code lab — VPC, private app network, ALB, IAM, CloudWatch, remote-state pattern, and Terraform CI.",
-    th: "แล็บ AWS IaC ด้วย Terraform — VPC, Private Network, ALB, IAM, CloudWatch, Remote State Pattern และ Terraform CI",
+    en: "AWS Terraform lab with private EC2, ALB, SSM and CloudWatch; locally validated with mocked plans. Live AWS deployment pending.",
+    th: "แล็บ AWS Terraform: EC2 ใน private subnet, ALB, SSM และ CloudWatch ผ่านการตรวจในเครื่องด้วย mocked plans; ยังไม่ได้ตรวจสอบการ deploy บน AWS จริง",
   },
   {
     name: "ansible-playbooks",
@@ -77,8 +90,17 @@ const PROJECTS = [
     catLabel: "Infra & K8s",
     featured: false,
     tags: ["k3s", "Kubernetes", "Analytics", "Architecture"],
-    en: "Sanitized k3s Workforce Attendance & Executive OT Cost Analytics reference architecture.",
-    th: "สถาปัตยกรรมอ้างอิงระบบวิเคราะห์เวลาทำงานและต้นทุน OT ผู้บริหารบน k3s Kubernetes (sanitized)",
+    en: "Reference architecture for a k3s Workforce Attendance & Executive OT Cost Analytics portal using public-safe sample data.",
+    th: "สถาปัตยกรรมอ้างอิงระบบวิเคราะห์เวลาทำงานและต้นทุน OT ผู้บริหารบน k3s Kubernetes โดยใช้ข้อมูลตัวอย่างที่เปิดเผยได้อย่างปลอดภัย",
+  },
+  {
+    name: "cctv-storage-expansion-truenas-iscsi",
+    cat: "itops",
+    catLabel: "IT Ops & Systems",
+    featured: false,
+    tags: ["TrueNAS", "Hyper-V", "ZFS", "iSCSI", "FortiGate"],
+    en: "Lab case study expanding CCTV/NVR storage using TrueNAS, Hyper-V, ZFS, iSCSI, and FortiGate inter-VLAN routing (1.62 TB lab result).",
+    th: "กรณีศึกษาแล็บขยายพื้นที่เก็บ CCTV/NVR ด้วย TrueNAS, Hyper-V, ZFS, iSCSI และ FortiGate inter-VLAN routing (ผลทดสอบแล็บ 1.62 TB)",
   },
   {
     name: "rustdesk-selfhosted-demo",
@@ -86,7 +108,7 @@ const PROJECTS = [
     catLabel: "DevSecOps",
     featured: false,
     tags: ["RustDesk", "Docker Compose", "Firewall", "Security"],
-    en: "Sanitized portfolio reference for a Self-Hosted Remote Support Gateway with digest-pinned Docker Compose and default-DROP firewall.",
+    en: "Portfolio reference for a Self-Hosted Remote Support Gateway with digest-pinned Docker Compose and default-DROP hypervisor firewall.",
     th: "ต้นแบบระบบ Remote Support Gateway แบบ Self-Hosted (RustDesk OSS) ที่ pin digest และตั้ง default-DROP firewall",
   },
   {
@@ -94,9 +116,9 @@ const PROJECTS = [
     cat: "devsecops",
     catLabel: "DevSecOps",
     featured: false,
-    tags: ["Python", "Multi-Agent", "Isolation", "Security Gate"],
-    en: "Offline benchmark & evaluator for Local, Cloud, and Hybrid Multi-Agent AI workflows with strict container isolation and review gates.",
-    th: "ระบบ Benchmark แบบ Offline สำหรับ Local/Cloud/Hybrid Multi-Agent AI พร้อม container isolation และ exact-HEAD review gate",
+    tags: ["Python", "Offline Evaluator", "Isolation", "Review Gate"],
+    en: "Offline evaluator for synthetic local/cloud/hybrid benchmark records, with isolated container validation and exact-HEAD review gates. Live agent execution is outside the current validated scope.",
+    th: "ตัวประเมินแบบ Offline สำหรับข้อมูล benchmark จำลอง (local/cloud/hybrid) พร้อม container isolation และ exact-HEAD review gate (ยังไม่รวมการรัน agent จริง)",
   },
   {
     name: "llmops-platform-lab",
@@ -112,7 +134,7 @@ const PROJECTS = [
     cat: "ai",
     catLabel: "AI / LLMOps",
     featured: false,
-    tags: ["RAG", "Gemini", "Agent Builder", "Markdown Lint"],
+    tags: ["RAG", "Gemini", "Agent Builder", "Historical"],
     en: "Historical RAG chatbot prototype built on Google Cloud Agent Builder & Gemini over Terraform, Ansible, and LLMOps docs (retired GCP env).",
     th: "ต้นแบบแชตบอต RAG สำหรับ DevOps บน Google Cloud Agent Builder และ Gemini (GCP environment ปิดแล้ว เก็บไว้เป็นงานศึกษา)",
   },
@@ -140,13 +162,23 @@ const PROJECTS = [
     catLabel: "IT Ops & Systems",
     featured: false,
     tags: ["Linux", "Bash", "Nginx", "Docker", "ShellCheck"],
-    en: "30-day hands-on Linux System Administrator training curriculum for IT interns covering troubleshooting, Bash, Nginx, and Docker.",
-    th: "หลักสูตรฝึก Linux System Admin 30 วันสำหรับ IT Intern — ตั้งแต่ดูแลระบบ, Troubleshooting, Bash, Nginx ไปจนถึง Docker",
+    en: "30-day Linux System Administrator training curriculum draft for IT interns; VM runtime and beginner walkthrough validation pending.",
+    th: "ร่างหลักสูตรฝึก Linux System Admin 30 วันสำหรับ IT Intern; อยู่ระหว่างรอทดสอบจริงบน VM และตรวจเส้นทางผู้เรียนเริ่มต้น",
+  },
+  {
+    name: "factory_demo",
+    cat: "fullstack",
+    catLabel: "Full-Stack",
+    featured: false,
+    tags: ["Python", "Tkinter", "pytest", "Mock Data"],
+    en: "Mock-data Python/Tkinter attendance & OT calculation demo with 12 unit tests. Illustrates related logic only — excludes the original internal ETL.",
+    th: "เดโมระบบลงเวลาและคำนวณ OT ด้วย Python/Tkinter ใช้ข้อมูลจำลองพร้อม unit tests 12 เคส (แสดงตรรกะที่เกี่ยวข้อง ไม่ใช่โค้ด ETL ต้นฉบับ)",
   },
 ];
 
 const I18N = {
   en: {
+    "nav.skip": "Skip to content",
     "nav.projects": "Projects",
     "nav.experience": "Experience",
     "nav.skills": "Skills",
@@ -159,20 +191,24 @@ const I18N = {
     "metrics.onboarding": "Endpoint onboarding per device via scripted automation",
     "metrics.etl": "Weekly OT/HR ETL report via Python automation",
     "metrics.users": "Manufacturing users & plant systems supported daily",
-    "metrics.repos": "Public repositories with green CI & security scans",
-    "metrics.note": "* Timing figures reflect approximate internal operational estimates; public repositories provide sanitized demo equivalents.",
+    "metrics.repos": "Public repositories on GitHub (as of Dec 2026)",
+    "metrics.note": "* Approximate internal estimates. Public demos illustrate related implementations; original company data, timing records, and the ETL implementation are not published.",
+    "metrics.link": "Impact & scope ↗",
     "projects.eyebrow": "// PORTFOLIO REPOSITORIES",
     "projects.title": "Selected Labs & Engineering Projects",
-    "projects.desc": "Every lab is sanitized, documented with runbooks or architecture notes, and verified with automated CI where applicable.",
-    "filter.all": "All (16)",
+    "projects.desc": "Projects include documentation and public-safe data, with automated CI checks where applicable.",
+    "filter.all": "All",
     "filter.infra": "Infra & K8s",
     "filter.devsecops": "DevSecOps",
     "filter.ai": "AI / LLMOps",
     "filter.itops": "IT Ops & Systems",
     "filter.fullstack": "Full-Stack",
+    "featured": "Featured",
+    "status.showing": (n, total) => `Showing ${n} of ${total} highlighted repositories`,
     "exp.eyebrow": "// PRODUCTION EXPERIENCE",
     "exp.title": "Work History",
-    "exp.loc": "Chonburi, Thailand",
+    "exp.job1.loc": "Chonburi, Thailand",
+    "exp.job2.loc": "Thailand",
     "exp.job1.title": "IT Support — Scope: IT/System Infrastructure Operations",
     "exp.job1.bullets": [
       "Maintained FortiGate firewall, VLAN segmentation, SSL VPN, NAT, and network troubleshooting for a 100+ user manufacturing plant.",
@@ -193,13 +229,14 @@ const I18N = {
     "skills.devops.title": "Cloud, Containers & DevOps Labs",
     "skills.obs.title": "Observability, Security & Automation",
     "edu.title": "Education",
-    "edu.degree": "Diploma — Digital Business Technology",
+    "edu.degree": "Higher Vocational Diploma — Digital Business Technology",
     "cert.title": "Courses & Certificates",
     "contact.eyebrow": "// GET IN TOUCH",
     "contact.title": "Let’s Build Reliable Systems Together",
-    "contact.desc": "Available for Junior Cloud Engineer, DevOps Engineer, and System Infrastructure opportunities in Thailand or remote.",
+    "contact.desc": "Available for Junior Cloud Engineer, DevOps Engineer, or System Infrastructure Engineer roles in Thailand or remote.",
   },
   th: {
+    "nav.skip": "ข้ามไปยังเนื้อหาหลัก",
     "nav.projects": "โปรเจกต์",
     "nav.experience": "ประสบการณ์",
     "nav.skills": "ทักษะ",
@@ -212,27 +249,31 @@ const I18N = {
     "metrics.onboarding": "ลดเวลาเตรียมเครื่องพนักงานใหม่ต่อเครื่องด้วยสคริปต์อัตโนมัติ",
     "metrics.etl": "ลดเวลารายงาน OT/HR รายสัปดาห์ด้วย Python ETL",
     "metrics.users": "จำนวนผู้ใช้งานและระบบโรงงานที่ดูแลจริงทุกวัน",
-    "metrics.repos": "Public repositories ที่ผ่าน CI และ security scan สีเขียว",
-    "metrics.note": "* ตัวเลขเวลาเป็นการประมาณการจากงานภายใน ส่วน public repository เป็นตัวอย่างที่ sanitize ข้อมูลแล้ว",
+    "metrics.repos": "Public repositories บน GitHub (ณ ธ.ค. 2026)",
+    "metrics.note": "* ตัวเลขเวลาเป็นการประมาณการจากงานภายใน เดโมสาธารณะแสดงแนวทางที่เกี่ยวข้องเท่านั้น และไม่ได้เผยแพร่ข้อมูลบริษัท บันทึกเวลาจริง หรือโค้ด ETL ต้นฉบับ",
+    "metrics.link": "ขอบเขตและหลักฐาน ↗",
     "projects.eyebrow": "// PORTFOLIO REPOSITORIES",
     "projects.title": "แล็บและโปรเจกต์เด่น",
-    "projects.desc": "ทุกโปรเจกต์ผ่านการ sanitize ข้อมูล มีเอกสาร Runbook หรือแผนภาพสถาปัตยกรรม และตรวจสอบด้วย CI อัตโนมัติ",
-    "filter.all": "ทั้งหมด (16)",
+    "projects.desc": "โปรเจกต์มีเอกสารประกอบและใช้ข้อมูลที่เปิดเผยได้อย่างปลอดภัย โดยมีการตรวจสอบด้วย CI อัตโนมัติในโปรเจกต์ที่เกี่ยวข้อง",
+    "filter.all": "ทั้งหมด",
     "filter.infra": "Infra & K8s",
     "filter.devsecops": "DevSecOps",
     "filter.ai": "AI / LLMOps",
     "filter.itops": "IT Ops & Systems",
     "filter.fullstack": "Full-Stack",
+    "featured": "แนะนำ",
+    "status.showing": (n, total) => `แสดง ${n} จาก ${total} โปรเจกต์เด่น`,
     "exp.eyebrow": "// PRODUCTION EXPERIENCE",
     "exp.title": "ประสบการณ์ทำงาน",
-    "exp.loc": "ชลบุรี, ประเทศไทย",
+    "exp.job1.loc": "ชลบุรี, ประเทศไทย",
+    "exp.job2.loc": "ประเทศไทย",
     "exp.job1.title": "IT Support — ขอบเขตงาน: IT/System Infrastructure Operations",
     "exp.job1.bullets": [
       "ดูแล FortiGate firewall, VLAN segmentation, SSL VPN, NAT และแก้ไขปัญหาเครือข่ายในโรงงานที่มีผู้ใช้ 100+ คน",
       "ดูแล Windows/Linux Server, ระบบโรงงาน, เครื่องพนักงาน, Printer, CCTV และซัพพอร์ตผู้ใช้ประจำวัน",
       "ติดตั้งและดูแล Zabbix v7 Monitoring สำหรับ Server, Kubernetes nodes, Windows hosts และ CCTV/SNMP",
       "ทำ Automation งานที่ทำซ้ำด้วย Python, PowerShell และ Batch รวมถึงการ deploy Zabbix Agent",
-      "จัดทำ SOP, Runbook, เอกสารส่งมอบงาน, Incident Report และดูแลระบบ Backup พร้อมตรวจ restore check",
+      "จัดทำ SOP, Runbook, เอกสารส่งมอบงาน, Incident Report และดูแลระบบ Backup พร้อมตรวจสอบการกู้คืนข้อมูล",
     ],
     "exp.job2.title": "IT Infrastructure Support Engineer",
     "exp.job2.bullets": [
@@ -250,62 +291,140 @@ const I18N = {
     "cert.title": "คอร์สเรียนและใบรับรอง",
     "contact.eyebrow": "// GET IN TOUCH",
     "contact.title": "พร้อมร่วมสร้างระบบที่เสถียรและปลอดภัย",
-    "contact.desc": "ยินดีพูดคุยสำหรับโอกาสตำแหน่ง Junior Cloud Engineer, DevOps Engineer และ System Infrastructure ทั้งในประเทศไทยและ Remote",
+    "contact.desc": "ยินดีพูดคุยสำหรับโอกาสตำแหน่ง Junior Cloud Engineer, DevOps Engineer หรือ System Infrastructure Engineer ทั้งในประเทศไทยและ Remote",
   },
 };
 
-let currentLang = localStorage.getItem("portfolio_lang") === "th" ? "th" : "en";
+function readStoredLang() {
+  try {
+    return window.localStorage.getItem("portfolio_lang") === "th" ? "th" : "en";
+  } catch {
+    return "en";
+  }
+}
+
+function writeStoredLang(lang) {
+  try {
+    window.localStorage.setItem("portfolio_lang", lang);
+  } catch {
+    // Ignore storage denial (private browsing / restricted iframes)
+  }
+}
+
+let currentLang = readStoredLang();
 let currentFilter = "all";
+
+function createProjectCard(project) {
+  const article = document.createElement("article");
+  article.className = project.featured ? "project-card featured" : "project-card";
+
+  const top = document.createElement("div");
+  top.className = "project-top";
+
+  const cat = document.createElement("span");
+  cat.className = "project-cat";
+  cat.textContent = project.catLabel;
+  top.appendChild(cat);
+
+  if (project.featured) {
+    const badge = document.createElement("span");
+    badge.className = "pinned-tag";
+    badge.textContent = I18N[currentLang].featured;
+    top.appendChild(badge);
+  }
+  article.appendChild(top);
+
+  const h3 = document.createElement("h3");
+  h3.className = "project-title";
+  const titleLink = document.createElement("a");
+  titleLink.href = `https://github.com/DerbSwag/${project.name}`;
+  titleLink.target = "_blank";
+  titleLink.rel = "noopener noreferrer";
+  titleLink.textContent = `${project.name} ↗`;
+  h3.appendChild(titleLink);
+  article.appendChild(h3);
+
+  const desc = document.createElement("p");
+  desc.className = "project-desc";
+  desc.textContent = project[currentLang];
+  article.appendChild(desc);
+
+  if (Array.isArray(project.links) && project.links.length > 0) {
+    const linksWrap = document.createElement("div");
+    linksWrap.className = "evidence-links";
+    project.links.forEach((item) => {
+      const a = document.createElement("a");
+      a.href = item.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = `${item.label} ↗`;
+      linksWrap.appendChild(a);
+    });
+    article.appendChild(linksWrap);
+  }
+
+  const tagCloud = document.createElement("div");
+  tagCloud.className = "tag-cloud";
+  project.tags.forEach((tagText) => {
+    const span = document.createElement("span");
+    span.textContent = tagText;
+    tagCloud.appendChild(span);
+  });
+  article.appendChild(tagCloud);
+
+  return article;
+}
 
 function renderProjects() {
   const grid = document.getElementById("projects-grid");
+  const status = document.getElementById("projects-status");
   const filtered = currentFilter === "all"
     ? PROJECTS
     : PROJECTS.filter((p) => p.cat === currentFilter);
 
-  grid.innerHTML = filtered.map((p) => {
-    const pinnedBadge = p.featured
-      ? `<span class="pinned-tag">${currentLang === "th" ? "แนะนำ" : "Pinned"}</span>`
-      : "";
-    const tags = p.tags.map((t) => `<span>${t}</span>`).join("");
-    return `
-      <article class="project-card${p.featured ? " featured" : ""}">
-        <div class="project-top">
-          <span class="project-cat">${p.catLabel}</span>
-          ${pinnedBadge}
-        </div>
-        <h3 class="project-title">
-          <a href="https://github.com/DerbSwag/${p.name}" target="_blank" rel="noopener noreferrer">${p.name} ↗</a>
-        </h3>
-        <p class="project-desc">${p[currentLang]}</p>
-        <div class="tag-cloud">${tags}</div>
-      </article>
-    `;
-  }).join("");
+  grid.replaceChildren(...filtered.map(createProjectCard));
+  if (status) {
+    status.textContent = I18N[currentLang]["status.showing"](filtered.length, PROJECTS.length);
+  }
+}
+
+function updateAllButtonLabel() {
+  const allBtn = document.querySelector('.filter-btn[data-filter="all"]');
+  if (allBtn) {
+    allBtn.textContent = `${I18N[currentLang]["filter.all"]} (${PROJECTS.length})`;
+  }
 }
 
 function applyLanguage(lang) {
-  currentLang = lang;
-  localStorage.setItem("portfolio_lang", lang);
-  document.documentElement.lang = lang;
+  currentLang = lang === "th" ? "th" : "en";
+  writeStoredLang(currentLang);
+  document.documentElement.lang = currentLang;
 
-  const dict = I18N[lang];
+  const dict = I18N[currentLang];
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
-    if (dict[key]) el.textContent = dict[key];
+    if (typeof dict[key] === "string") el.textContent = dict[key];
   });
 
   document.querySelectorAll("[data-i18n-list]").forEach((el) => {
     const key = el.dataset.i18nList;
     if (Array.isArray(dict[key])) {
-      el.innerHTML = dict[key].map((item) => `<li>${item}</li>`).join("");
+      const items = dict[key].map((text) => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        return li;
+      });
+      el.replaceChildren(...items);
     }
   });
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.lang === lang);
+    const isActive = btn.dataset.lang === currentLang;
+    btn.classList.toggle("active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
   });
 
+  updateAllButtonLabel();
   renderProjects();
 }
 
@@ -317,7 +436,9 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     currentFilter = btn.dataset.filter;
     document.querySelectorAll(".filter-btn").forEach((b) => {
-      b.classList.toggle("active", b === btn);
+      const isActive = b === btn;
+      b.classList.toggle("active", isActive);
+      b.setAttribute("aria-pressed", String(isActive));
     });
     renderProjects();
   });

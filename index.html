@@ -5,12 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Natthawat (Derb) — IT/System Infrastructure &amp; DevOps Portfolio</title>
   <meta name="description" content="Portfolio of Natthawat (DerbSwag) — IT/System Infrastructure Engineer in Chonburi, Thailand. Hands-on with Proxmox, Kubernetes, FortiGate, Docker, Terraform, Ansible, Zabbix, DevSecOps, and AI/LLMOps labs." />
+  <link rel="canonical" href="https://derbswag.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='monospace' font-size='30' font-weight='700' fill='%2310b981'%3E%3E_%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://derbswag.github.io/" />
+  <meta property="og:title" content="Natthawat (Derb) — IT/System Infrastructure &amp; DevOps Portfolio" />
+  <meta property="og:description" content="IT/System Infrastructure Engineer supporting 100+ users in manufacturing — sharing sanitized Cloud, Kubernetes, DevSecOps, and AI/LLMOps labs." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Natthawat (Derb) — IT/System Infrastructure &amp; DevOps Portfolio" />
+  <meta name="twitter:description" content="IT/System Infrastructure Engineer in Chonburi, Thailand. Proxmox, k3s, FortiGate, Docker, Terraform, Ansible, Zabbix, and DevSecOps." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link" data-i18n="nav.skip">Skip to content</a>
   <div class="bg-grid" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -26,15 +39,15 @@
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn active" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="th">TH</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true" aria-label="Switch to English">EN</button>
+        <button type="button" class="lang-btn" data-lang="th" aria-pressed="false" aria-label="เปลี่ยนเป็นภาษาไทย">TH</button>
       </div>
     </div>
   </header>
 
-  <main id="top">
+  <main id="main-content">
     <!-- Hero -->
-    <section class="hero">
+    <section id="top" class="hero">
       <div class="container">
         <div class="status-pill">
           <span class="dot" aria-hidden="true"></span>
@@ -59,11 +72,11 @@
 
         <div class="metrics-grid">
           <div class="metric-card">
-            <div class="metric-value">45m → 5m</div>
+            <div class="metric-value">~45m → ~5m</div>
             <div class="metric-label" data-i18n="metrics.onboarding">Endpoint onboarding per device via scripted automation</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">3h → &lt;10m</div>
+            <div class="metric-value">~3h → &lt;10m</div>
             <div class="metric-label" data-i18n="metrics.etl">Weekly OT/HR ETL report via Python automation</div>
           </div>
           <div class="metric-card">
@@ -71,12 +84,13 @@
             <div class="metric-label" data-i18n="metrics.users">Manufacturing users &amp; plant systems supported daily</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">21</div>
-            <div class="metric-label" data-i18n="metrics.repos">Public repositories with green CI &amp; security scans</div>
+            <div class="metric-value">22</div>
+            <div class="metric-label" data-i18n="metrics.repos">Public repositories on GitHub (as of Dec 2026)</div>
           </div>
         </div>
-        <p class="metrics-note" data-i18n="metrics.note">
-          * Timing figures reflect approximate internal operational estimates; public repositories provide sanitized demo equivalents.
+        <p class="metrics-note">
+          <span data-i18n="metrics.note">* Approximate internal estimates. Public demos illustrate related implementations; original company data, timing records, and the ETL implementation are not published.</span>
+          <a href="https://github.com/DerbSwag/DerbSwag#operational-impact" target="_blank" rel="noopener noreferrer" data-i18n="metrics.link">Impact &amp; scope ↗</a>
         </p>
       </div>
     </section>
@@ -90,20 +104,25 @@
             <h2 class="section-title" data-i18n="projects.title">Selected Labs &amp; Engineering Projects</h2>
           </div>
           <p class="section-desc" data-i18n="projects.desc">
-            Every lab is sanitized, documented with runbooks or architecture notes, and verified with automated CI where applicable.
+            Projects include documentation and public-safe data, with automated CI checks where applicable.
           </p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Project categories">
-          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter.all">All (16)</button>
-          <button type="button" class="filter-btn" data-filter="infra" data-i18n="filter.infra">Infra &amp; K8s</button>
-          <button type="button" class="filter-btn" data-filter="devsecops" data-i18n="filter.devsecops">DevSecOps</button>
-          <button type="button" class="filter-btn" data-filter="ai" data-i18n="filter.ai">AI / LLMOps</button>
-          <button type="button" class="filter-btn" data-filter="itops" data-i18n="filter.itops">IT Ops &amp; Systems</button>
-          <button type="button" class="filter-btn" data-filter="fullstack" data-i18n="filter.fullstack">Full-Stack</button>
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="infra" aria-pressed="false" data-i18n="filter.infra">Infra &amp; K8s</button>
+          <button type="button" class="filter-btn" data-filter="devsecops" aria-pressed="false" data-i18n="filter.devsecops">DevSecOps</button>
+          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false" data-i18n="filter.ai">AI / LLMOps</button>
+          <button type="button" class="filter-btn" data-filter="itops" aria-pressed="false" data-i18n="filter.itops">IT Ops &amp; Systems</button>
+          <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false" data-i18n="filter.fullstack">Full-Stack</button>
         </div>
+        <p id="projects-status" class="projects-status" role="status" aria-live="polite"></p>
 
-        <div id="projects-grid" class="projects-grid"></div>
+        <div id="projects-grid" class="projects-grid">
+          <noscript>
+            <p class="metrics-note">Enable JavaScript to filter all projects interactively, or browse directly on <a href="https://github.com/DerbSwag?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/DerbSwag</a>.</p>
+          </noscript>
+        </div>
       </div>
     </section>
 
@@ -117,21 +136,31 @@
           <article class="timeline-card">
             <div class="timeline-meta">
               <span class="badge-period">Jun 2025 – Present</span>
-              <span class="badge-loc" data-i18n="exp.loc">Chonburi, Thailand</span>
+              <span class="badge-loc" data-i18n="exp.job1.loc">Chonburi, Thailand</span>
             </div>
             <h3 data-i18n="exp.job1.title">IT Support — Scope: IT/System Infrastructure Operations</h3>
             <p class="company">PJ Chonburi Parawood Co., Ltd.</p>
-            <ul class="bullet-list" data-i18n-list="exp.job1.bullets"></ul>
+            <ul class="bullet-list" data-i18n-list="exp.job1.bullets">
+              <li>Maintained FortiGate firewall, VLAN segmentation, SSL VPN, NAT, and network troubleshooting for a 100+ user manufacturing plant.</li>
+              <li>Supported Windows/Linux servers, factory systems, endpoints, printers, CCTV, and daily user operations.</li>
+              <li>Deployed Zabbix v7 monitoring for servers, Kubernetes nodes, Windows hosts, and CCTV/SNMP devices.</li>
+              <li>Automated recurring operational workflows with Python, PowerShell, and Batch, including Zabbix Agent deployment.</li>
+              <li>Authored SOPs, runbooks, handover guides, and incident documentation; managed backups and restore checks.</li>
+            </ul>
           </article>
 
           <article class="timeline-card">
             <div class="timeline-meta">
               <span class="badge-period">Oct 2024 – May 2025</span>
-              <span class="badge-loc" data-i18n="exp.loc">Thailand</span>
+              <span class="badge-loc" data-i18n="exp.job2.loc">Thailand</span>
             </div>
             <h3 data-i18n="exp.job2.title">IT Infrastructure Support Engineer</h3>
             <p class="company">Yuan Lin (Thailand) Co., Ltd.</p>
-            <ul class="bullet-list" data-i18n-list="exp.job2.bullets"></ul>
+            <ul class="bullet-list" data-i18n-list="exp.job2.bullets">
+              <li>Administered MikroTik routing, VLAN segmentation, and QNAP NAS storage operations.</li>
+              <li>Managed GLPI helpdesk, remote support, endpoint provisioning, and user troubleshooting.</li>
+              <li>Maintained company website, SEO updates, and Google Business Profile.</li>
+            </ul>
           </article>
         </div>
       </div>
@@ -178,7 +207,7 @@
         <div class="creds-grid">
           <div class="cred-card">
             <h3 data-i18n="edu.title">Education</h3>
-            <p class="cred-main" data-i18n="edu.degree">Diploma — Digital Business Technology</p>
+            <p class="cred-main" data-i18n="edu.degree">Higher Vocational Diploma — Digital Business Technology</p>
             <p class="cred-sub">Bangkok Technical Business Administration Vocational College · GPA 3.36</p>
           </div>
 
@@ -202,7 +231,7 @@
         <p class="eyebrow" data-i18n="contact.eyebrow">// GET IN TOUCH</p>
         <h2 class="section-title" data-i18n="contact.title">Let’s Build Reliable Systems Together</h2>
         <p class="contact-desc" data-i18n="contact.desc">
-          Available for Junior Cloud Engineer, DevOps Engineer, and System Infrastructure opportunities in Thailand or remote.
+          Available for Junior Cloud Engineer, DevOps Engineer, or System Infrastructure Engineer roles in Thailand or remote.
         </p>
         <div class="hero-actions centered">
           <a href="mailto:natthawat.derb@gmail.com" class="btn btn-primary">natthawat.derb@gmail.com</a>
